@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Form</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff0000, #ff4d4d);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      animation: bgMove 6s infinite alternate;
+    }
+    @keyframes bgMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+    h2 { text-align: center; color: #e60000; margin-bottom: 20px; }
+    .input-group { margin-bottom: 18px; position: relative; }
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .error {
+      border-color: red;
+    }
+    .error-text {
+      color: red;
+      font-size: 12px;
+      position: absolute;
+      bottom: -16px;
+      left: 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #e60000;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background-color: #cc0000; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>LeadForm</h2>
+    <form id="leadForm" action="https://formspree.io/f/xeovqlpk" method="POST">
+      <div class="input-group">
+        <input type="text" name="companyName" placeholder="Company Name" />
+        <div class="error-text"></div>
+      </div>
+      <div class="input-group">
+        <input type="text" name="contactName" placeholder="Contact Name" />
+        <div class="error-text"></div>
+      </div>
+      <div class="input-group">
+        <input type="email" name="contactEmail" placeholder="Contact Email" />
+        <div class="error-text"></div>
+      </div>
+      <div class="input-group">
+        <input type="tel" name="phone" placeholder="Phone Number" />
+        <div class="error-text"></div>
+      </div>
+      <div class="input-group">
+        <textarea name="notes" rows="3" placeholder="Notes"></textarea>
+        <div class="error-text"></div>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('leadForm');
+    form.addEventListener('submit', function(e) {
+      let valid = true;
+      document.querySelectorAll('.input-group').forEach(group => {
+        const input = group.querySelector('input, textarea');
+        const errorText = group.querySelector('.error-text');
+        if (!input.value.trim()) {
+          input.classList.add('error');
+          errorText.textContent = `${input.placeholder} is required`;
+          valid = false;
+        } else {
+          input.classList.remove('error');
+          errorText.textContent = '';
+        }
+      });
+      if (!valid) e.preventDefault();
+    });
+  </script>
+</body>
+</html>
